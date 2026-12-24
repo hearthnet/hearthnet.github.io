@@ -10,6 +10,8 @@ Give your app a chain of its own, hosted by people you pay by the day. You don't
 
 [Open the app](https://hearthnet.io/hearth/) and follow three steps.
 
+See [a live app](https://hearthnet.io/demo.html) first, if you like.
+
 **You need at least one host selling.** The market is new: check [who is selling now](https://hearthnet.io/hearth/#/hosts) first.
 
 ## Your account

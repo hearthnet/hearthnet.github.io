@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A live app on Hearth</title>
+<meta name="description" content="A small vote whose data lives on a host from the Hearth market. The page itself is one static file.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://hearthnet.io/demo.html">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #2b2420; --muted: #6e6965; --line: #e4ddd3; --cream: #f6efe6; --ember: #e8590c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.5 "Host Grotesk", system-ui, sans-serif; color: var(--ink); background: #fff; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 20px 72px; }
+  a { color: inherit; } h1 { font-size: 34px; line-height: 1.15; font-weight: 500; letter-spacing: -0.03em; margin: 40px 0 8px; } h2 { font-size: 20px; font-weight: 600; margin: 40px 0 8px; }
+  p { margin: 0 0 12px; } .muted { color: var(--muted); }
+  .choice { position: relative; display: flex; width: 100%; justify-content: space-between; gap: 16px; margin: 8px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; background: #fff; font: inherit; color: inherit; text-align: left; cursor: pointer; overflow: hidden; }
+  .choice:hover:enabled, .choice:focus-visible { border-color: var(--ember); } .choice:disabled { cursor: default; }
+  .choice[aria-pressed=true] { border-color: var(--ember); box-shadow: inset 0 0 0 1px var(--ember); }
+  .choice > i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--cream); transition: width .4s; } .choice > span { position: relative; }
+  #say { min-height: 52px; margin-top: 12px; } .bad { color: #a3330b; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; } dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  code, pre { font: 14px/1.55 "JetBrains Mono", ui-monospace, monospace; } pre { background: var(--cream); padding: 16px; border-radius: 6px; overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="/">← Hearth</a></p>
+  <h1>What would you build on it?</h1>
+  <p class="muted">This is a live app. The page is one static file. The votes live on a host from the Hearth market.</p>
+  <div id="choices"></div>
+  <p id="say" class="muted" role="status">Looking for the app's host…</p>
+
+  <h2>What just happened</h2>
+  <p>Your browser made a key and signed your vote. A few seconds of your device's work paid the write fee, so you needed no account and no coin. The app's rules let each key change only its own vote, and every host enforces them.</p>
+  <p class="muted">It's a demo, not a fair poll: a new browser gets a new vote. Hearth's own team runs this host and paid for this app.</p>
+
+  <h2>Where it runs</h2>
+  <dl><dt>App</dt><dd>Nexus/hearth-demo</dd><dt>Served by</dt><dd id="host">…</dd><dt>Votes</dt><dd id="total">…</dd></dl>
+
+  <h2>The code</h2>
+<pre>const db = await connect({ chain, node, sponsors });
+await db.set(`vote/${db.address}`, "game");
+const votes = await db.list("vote/");</pre>
+  <p><a href="/launch.html">Launch your own app</a>, or <a href="/sell.html">host apps and get paid</a>.</p>
+</main>
+<script type="module">
+  import { EndpointResolver, NodeClient, connect } from "/hearth/vendor/lattice-browser.js";
+
+  const CHAIN = "Nexus/hearth-demo", GENESIS = "bafyreig6yodovcniud6k2mgmxojyzlgb33kkkqzdnekuxlzfvmodzndofy";
+  const CHOICES = { game: "Saved games", list: "A guest list", notes: "Shared notes", vote: "A vote like this one", other: "Something else" };
+  const $ = (id) => document.getElementById(id), say = (text, bad = false) => { $("say").textContent = text; $("say").className = bad ? "bad" : "muted"; };
+  const buttons = new Map(Object.entries(CHOICES).map(([id, label]) => {
+    const b = document.createElement("button"); b.className = "choice"; b.disabled = true; b.innerHTML = "<i></i><span></span><span></span>"; b.children[1].textContent = label;
+    b.onclick = () => vote(id); $("choices").append(b); return [id, b];
+  }));
+
+  /** The app's hosts now: a host's address may change, so the network is asked each time. */
+  async function hosts() {
+    const listed = await new EndpointResolver(new NodeClient("https://rpc.lattice.build", ["Nexus"])).resolve(CHAIN.split("/"), AbortSignal.timeout(20_000));
+    const ours = await Promise.all(listed.map(async ({ url }) => { try { return (await new NodeClient(url, CHAIN.split("/")).chainInfo(AbortSignal.timeout(8_000))).genesisHash === GENESIS && url; } catch { return false; } }));
+    return ours.filter(Boolean);
+  }
+  let db, busy = false;
+  async function show() {
+    const votes = await db.list("vote/", { limit: 1000 }), counts = Object.fromEntries(Object.keys(CHOICES).map((id) => [id, 0]));
+    let mine;
+    for (const { key, value } of votes) { if (!Object.hasOwn(CHOICES, value)) continue; counts[value]++; if (key === `vote/${db.address}`) mine = value; }
+    const total = Object.values(counts).reduce((a, b) => a + b, 0);
+    for (const [id, b] of buttons) { b.setAttribute("aria-pressed", String(id === mine)); b.children[2].textContent = counts[id]; b.firstChild.style.width = total ? `${100 * counts[id] / total}%` : "0"; }
+    $("total").textContent = votes.length >= 1000 ? "the first 1,000 are counted" : String(total);
+    return mine;
+  }
+  async function vote(id) {
+    if (busy) return;
+    busy = true; for (const b of buttons.values()) b.disabled = true;
+    try { say("Signing your vote…"); await db.set(`vote/${db.address}`, id); await show(); say("Your vote is in a block. You can change it any time."); }
+    catch (e) { console.error(e); say(`Your vote was not stored: ${e.message}. Try again in a minute.`, true); }
+    finally { busy = false; for (const b of buttons.values()) b.disabled = false; }
+  }
+  const stages = { work: "Your device is working to pay the write fee…", submit: "Sending your vote…", confirm: "Sent. Waiting for the next block, up to a minute…" };
+  try {
+    const node = await hosts();
+    if (!node.length) throw new Error("offline");
+    db = await connect({ chain: CHAIN, node, sponsors: node.map((url) => `${url}/sponsor`), minAgree: 1, onProgress: ({ stage }) => stages[stage] && say(stages[stage]) });
+    $("host").textContent = node.map((url) => new URL(url).host).join(", ");
+    const mine = await show();
+    for (const b of buttons.values()) b.disabled = false;
+    say(mine ? "Your vote is counted. You can change it." : "Pick one. No account needed.");
+    setInterval(() => { if (!busy && document.visibilityState === "visible") show().catch(() => {}); }, 20_000);
+  } catch (e) {
+    console.error(e); $("host").textContent = "nobody right now"; $("total").textContent = "—";
+    say(e.message === "offline" ? "This app's host is offline right now, so it can't be read. A real app would pay two hosts." : "This app could not be read right now. Try again in a minute.", true);
+  }
+</script>
+</body>
+</html>
