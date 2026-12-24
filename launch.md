@@ -69,12 +69,16 @@ Your time starts when your payment is in a block. The host then starts your chai
 Your app's page gives you code to paste into any web page:
 
 ```js
-const db = await connect({ chain: "Nexus/recipes", genesis, node });
+const db = await connect({ chain: "Nexus/recipes", node });
 await db.set("r/soup", recipe);
 const soup = await db.get("r/soup");
 ```
 
 Host that page anywhere static. Visitors' browsers read and write directly.
+
+A host's address can change, for example when it restarts. The code tries the addresses it was given first. If they don't answer, it asks the network who serves your app now.
+
+**Code copied before Hearth 4.0.1 stops working** when your host's address changes, or when your chain passes 2,000 blocks. Copy it again.
 
 Writes pay a small fee in your chain's coin. A visitor with none can pay with a few seconds of their device's work instead, if you add a host's sponsor as `sponsors`.
 
