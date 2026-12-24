@@ -1,199 +1,137 @@
 ---
-title: CLI reference
+title: Commands
 ---
 
 {% include nav.html %}
 
-# CLI reference
+# Commands
 
-This page lists every `hearth` subcommand and flag, as `bin/hearth.mjs` defines them.
+Every `hearth` command and flag. Run them with `npx @hearthnet/hearth`, or install once with `npm i -g @hearthnet/hearth` and type `hearth`.
 
-Install from source (not on npm yet; `npx @hearthnet/hearth` soon):
+`hearth <command> --help` prints a command's usage. A wrong flag stops the command before it writes anything.
 
-```
-git clone https://github.com/hearthnet/hearth && npm i -g ./hearth
-```
+| Command | What it does |
+|---|---|
+| [`sell`](#hearth-sell) | Hosts chains for pay. |
+| [`status`](#hearth-status) | Prints your balances, offer and leases once. |
+| [`stop`](#hearth-stop) | Closes your offer. |
+| [`sweep`](#hearth-sweep) | Moves block rewards to your seller's key. |
+| [`sell-coin`](#hearth-sell-coin) | Offers Hearth coin for sale. |
+| [`burn`](#hearth-burn) | Burns coin from your seller's key. |
+| [`earn`](#hearth-earn) | Earns Hearth coin by working for a sponsor. |
+| [`unpin`](#hearth-unpin) | Takes a stored file down. |
 
-```
-hearth <sell | status | stop | unpin | sweep | earn | burn | sell-coin> [flags]
-```
+## Flags most commands take
 
-`hearth`, `hearth help` and `hearth --help` print the usage and exit 0. `hearth <subcommand> --help` (or `-h`) prints that subcommand's usage and exits 0. Any other subcommand prints it and exits 2. An unknown flag is an error. A bad value prints `hearth: <reason>` and exits 2.
+`unpin` takes only `--root` and `--sponsor-port`.
 
-## Flags every subcommand takes
-
-Every subcommand finds the node, the seller's key and the market with these flags:
-
-| Flag | Default | Description |
+| Flag | Default | What it sets |
 |---|---|---|
-| `--root <dir>` | `--root`, else the current directory, else `~/.lattice`: the first with `chains/Nexus/.cookie` | The node's root. A `--root` with no node there (no `lattice.json` or `chains/Nexus`) stops with `no Lattice node at <root>`. |
-| `--node <url>` | none | A node's operator listener. Needs `--token-file`. |
-| `--token-file <file>` | none | The operator token for `--node`. |
-| `--key <file>` | `<root>/hearth/seller.json`, or `./hearth/seller.json` with `--node` | The seller's key. |
-| `--lattice <path>` | `lattice` | The `lattice` command. |
-| `--market <path>` | `Nexus/hearth` | The market chain. |
-
-`--node` needs `--token-file`.
+| `--market <path>` | `Nexus/hearth` | The market. |
+| `--root <folder>` | a running node here or in `~/.lattice`, else Hearth's own | The node's folder. |
+| `--node <url>` with `--token-file <file>` | none | A node elsewhere, and an operator token for it. |
+| `--key <file>` | `<root>/hearth/seller.json` | The seller's key. |
+| `--lattice <path>` | Hearth's own | The `lattice` command to use. |
 
 ## hearth sell
 
-Sells hosting from a running Lattice node (5.0.0 or newer), in the foreground: hosts the chains it sells, makes their blocks and the market's, and runs lattice-sponsor beside the node. See [Sell hosting](sell.md).
+See [Sell hosting](sell.md).
 
-```
-hearth sell [--price 10000/day] [--parent Nexus] [--chains 10]
-            [--url https://host.example [--proof <url>]] [--market Nexus/hearth]
-            [--root <node root> | --node <url> --token-file <file>] [--key <file>] [--lattice lattice] [--offer offer.json]
-            [--id <offer id>] [--storage-offer storage.json] [--interval 30] [--fee <n>] [--once]
-            [--sponsor-bin lattice-sponsor] [--sponsor-port 8650] [--sponsor-url <https url>]
-            [--storage-rate 10240] [--storage-budget 256M]
-            [--burn <coin> [--burn-chain <path>]] [--install] [--resume]
-```
+**Your offer**
 
-| Flag | Default | Description |
+| Flag | Default | What it sets |
 |---|---|---|
-| `--price <coin>/<period>` | `10000/day` | Whole market coin per chain per period; the period in market blocks or `hour`, `day`, `week`. Not with `--offer`. |
-| `--offer <file>` | none | An offer file instead of `--price`. |
-| `--parent <path>` | `Nexus` | With `--price`: the parent the offer's chains go under. |
-| `--chains <n>` | `10` | With `--price`: how many chains the offer sells. |
-| `--id <id>` | `o-` + 10 hex digits of a hash of the terms | With `--price`: the offer's id. |
-| `--url <url>` | none | Your public read URL. Without it, you sell key only. |
-| `--proof <url>` | `<url's origin>/.well-known/lattice.json` | Where your domain lists your address. |
-| `--storage-offer <file>` | none | Also write a storage offer from this file. |
-| `--sponsor-bin <path>` | `lattice-sponsor` | The lattice-sponsor to run beside the node. Required with `--root` (found on `PATH` by default). |
-| `--sponsor-port <port>` | `8650` | Where the sponsor listens. |
-| `--sponsor-url <url>` | none | The sponsor's public URL, `https` or loopback. The offer names it as `sponsor <url>`, and the sponsor listens on every interface. Without it, loopback only and no `sponsor` line. |
-| `--storage-rate <n>` | `10240` | Bytes the sponsor pins per market coin. |
-| `--storage-budget <size>` | `256M` | The most the sponsor holds pinned at once: bytes, or with `K`, `M`, `G`, `T` (binary). A takedown frees its bytes. |
-| `--burn <coin>` | none | Burn, once, what your burned total lacks of this amount. |
-| `--burn-chain <path>` | the market | With `--burn`: the chain to burn on, from Nexus down to the market. |
-| `--fee <n>` | the chain's `minRelayFee`, else 1 | The fee for each transaction. |
-| `--interval <s>` | `30` | Seconds between passes. |
-| `--once` | off | One pass, then exit. |
-| `--install` | off | Write systemd user units (Linux) or launchd agents (macOS) for the node and the seller, print the commands that load them, and exit. |
-| `--resume` | off | Write no offer version on start, and never reopen a closed offer. The installed service runs with it. |
+| `--price <coin>` | `1000` | Coin for one chain for one period. |
+| `--period <time>` | `1d` | Market blocks, or hours, days or weeks: `12h`, `1d`, `2w`. |
+| `--throughput <bytes>` | `200000` | The largest block rate you take, a second. |
+| `--storage <bytes>` | `1000000` | The most new state you take, a block. |
+| `--hashrate <n>` | 80% of what the miner measures | Hashes a second you promise each chain. |
+| `--max-chains <n>` | no limit | Sell renewals only while this many are leased. |
+| `--under <path>` | the market's parent | Another chain to sell under. Repeat it for more. |
 
-Every flag is checked before anything is written (the seller's key, the offer file, the node's configuration).
+**Being reached**
 
-Rules between flags:
+| Flag | Default | What it sets |
+|---|---|---|
+| `--public` | on with Hearth's own node | Open a Cloudflare tunnel to the node and its sponsor. |
+| `--key-only` | off | No tunnel. |
+| `--sponsor-url <url>` | none | Your own HTTPS address for the sponsor. |
 
-- `--burn-chain` needs `--burn`.
-- `--id`, `--parent` and `--chains` apply only with `--price`.
+**The sponsor**
 
-An offer sells for 30 days. Run `hearth sell` again to extend it: there is no auto-renew.
+| Flag | Default | What it sets |
+|---|---|---|
+| `--sponsor-port <port>` | `8650` | Where it listens. |
+| `--sponsor-bin <path>` | Hearth's own | The program to run. |
+| `--storage-rate <bytes>` | `10240` | Bytes it stores for one coin. |
+| `--storage-budget <size>` | `256M` | The most it stores at once. `K`, `M`, `G` and `T` work. |
+
+**Running**
+
+| Flag | Default | What it sets |
+|---|---|---|
+| `--install` | off | Write services for the node and the seller, and print how to start them. |
+| `--resume` | off | Stay closed if `hearth stop` closed the offer. The service uses it. |
+| `--interval <seconds>` | `30` | How often it checks the market. |
+| `--once` | off | Check once, then exit. |
+| `--fee <coin>` | the node's lowest | The fee for each write. |
+| `--burn <coin>` | none | Burn until this much has been burned for you, once. |
+| `--burn-chain <path>` | the market | Where `--burn` burns. |
 
 ## hearth status
 
-Prints once, without waiting (each read has a deadline; an unsynced market prints `market not synced (height X of Y)`), what the seller prints each pass: both keys' balances on the market, the seller's orders by verdict and its renewals, the coin they paid (settled, and still settling), the chains it owes hosting to and until which market block, the storage its sponsor has pinned against the budget, the market's cheapest coin on sale (parent coin per market coin), each of the seller key's open deposits and who paid for it, the key's balance on the market's parent, and whether a seller runs beside the node.
-
-```
-hearth status [--market Nexus/hearth] [--root <node root> | --node <url> --token-file <file>] [--key <file>]
-              [--lattice lattice] [--sponsor-port 8650]
-```
-
-| Flag | Default | Description |
-|---|---|---|
-| `--sponsor-port <port>` | `8650` | Where the sponsor reports its storage (`GET /terms`). |
-
-## hearth unpin
-
-Takes a file down on the sponsor beside the node: `POST /takedown` with the node's cookie. The sponsor unpins it on the node and refuses its CID from then on. Whoever paid for it loses the rest of its time, with no refund. Run it beside the node; the seller (and so its sponsor) must be running. It needs a lattice-sponsor with the takedown route. See [Abuse, takedowns and legal](sell.md#abuse-takedowns-and-legal).
-
-```
-hearth unpin <cid> [--root <node root>] [--sponsor-port 8650]
-```
-
-| Flag | Default | Description |
-|---|---|---|
-| `<cid>` | none | The root CID of the file. |
-| `--sponsor-port <port>` | `8650` | Where the sponsor listens. |
+Prints once, without waiting for a sync. `--sponsor-port` says where your sponsor listens.
 
 ## hearth stop
 
-Closes every offer of the key still on sale. The close takes effect 10 market blocks after it is written; orders placed before then are owed. The seller keeps hosting, making blocks for and sponsoring each chain with paid time until that ends, then exits.
-
 ```
-hearth stop [--now] [--market Nexus/hearth]
-            [--root <node root> | --node <url> --token-file <file>] [--key <file>] [--lattice lattice] [--fee <n>]
+hearth stop [--now] [--fee <coin>]
 ```
 
-| Flag | Default | Description |
-|---|---|---|
-| `--now` | off | Stop the seller (its installed service, else the process), its blocks and its sponsor, and hosting, at once. Buyers lose the rest of their paid time, with no refund. |
-| `--fee <n>` | the market's `minRelayFee`, else 1 | The fee for the close. |
+Closes your offer and waits, up to ten market blocks, until that is in a block. The seller goes on hosting what is paid, then exits.
+
+`--now` stops hosting at once. Buyers lose the time they paid for, with no refund.
 
 ## hearth sweep
 
-Moves what the sponsor's key (`sponsor.json` beside the seller's key) holds above the float on one chain to the seller's address. It keeps the float, the fees the sponsor holds for transactions it signed, and its fund deposits. It refuses while the seller runs or a lattice-sponsor answers on `--sponsor-port`, and says how to pause the seller without closing its offers. The seller funds its own first writes from the sponsor's key, so you need not sweep to start selling.
-
 ```
-hearth sweep [--float 100] [--chain <path>] [--sponsor-port 8650] [--market Nexus/hearth]
-             [--root <node root> | --node <url> --token-file <file>] [--key <file>] [--lattice lattice] [--fee <n>]
+hearth sweep [--float 100] [--chain <path>] [--fee <coin>]
 ```
 
-| Flag | Default | Description |
-|---|---|---|
-| `--float <coin>` | `100` | What the sponsor's key keeps. |
-| `--chain <path>` | the market | The chain to sweep, from Nexus down to the market. |
-| `--sponsor-port <port>` | `8650` | Where to check that no lattice-sponsor is running. |
-| `--fee <n>` | the chain's `minRelayFee`, else 1 | The transfer's fee. |
+Moves block rewards from your sponsor's key to your seller's key, on one chain: the market, unless you name another you host. It leaves `--float` behind, and any fees the sponsor has promised.
 
-## hearth earn
-
-Earns market coin for the seller's address with this machine's processor, through a fee sponsor's payouts. Makes the seller's key if there is none.
-
-```
-hearth earn [--until <coins>] [--workers 1] --sponsor <url>
-            [--market Nexus/hearth] [--root <node root> | --node <url> --token-file <file>] [--key <file>] [--lattice lattice]
-```
-
-| Flag | Default | Description |
-|---|---|---|
-| `--until <coins>` | four of the market's `minRelayFee` | Stop once the address holds this much on the market. |
-| `--workers <n>` | `1` | Threads doing work. |
-| `--sponsor <url>` | none (required) | A fee sponsor that pays out market coin for work. |
-
-## hearth burn
-
-Burns coin for the seller's key: a plain transfer to its burn address on one chain. See [Burns](burns.md).
-
-```
-hearth burn <coin> --chain <path> [--market Nexus/hearth]
-            [--root <node root> | --node <url> --token-file <file>] [--key <file>] [--lattice lattice] [--fee <n>]
-```
-
-| Argument or flag | Default | Description |
-|---|---|---|
-| `<coin>` | required | Whole coin to burn, 1 to 9007199254740991. |
-| `--chain <path>` | required | The chain to burn on. Must be on the path from Nexus down to `--market`. |
-| `--fee <n>` | the chain's `minRelayFee`, else 1 | The transaction's fee. |
-
-The key must exist. It prints the amount, the burn address, the transaction, and the burned total once it is in a block:
-
-```
-burned 300 on Nexus for <address>
-to <burn address>
-transaction <cid>
-burned total on Nexus: 300 once it is in a block (was 0)
-```
-
-Each run burns again. To burn only up to a total, use `hearth sell --burn`.
+It won't run while the seller or a sponsor does, since both would sign with the same key. It tells you how to pause the seller without closing your offer.
 
 ## hearth sell-coin
 
-Puts the seller key's market coin on sale on Lattice's exchange: a deposit on the market that a buyer takes by paying `--price` on the market's parent chain. See [Sell your coin](sell.md#sell-your-coin-hearth-sell-coin).
-
 ```
-hearth sell-coin <coin> --price <parent coin> [--float 100] [--again] [--sponsor-port 8650] [--market Nexus/hearth]
-                 [--root <node root> | --node <url> --token-file <file>] [--key <file>] [--lattice lattice] [--fee <n>]
+hearth sell-coin <coin> --price <nexus coin> [--float 100] [--again] [--fee <coin>]
 ```
 
-| Argument or flag | Default | Description |
-|---|---|---|
-| `<coin>` | required | Whole market coin to lock, 1 to 9007199254740991. |
-| `--price <parent coin>` | required | Whole parent-chain coin a buyer pays for all of it. |
-| `--float <coin>` | `100` | What the key keeps for fees: it refuses to lock more than its balance less the float and the fee. |
-| `--again` | off | Lock it even if the key already has an open deposit of the same amount and price. Without it, that deposit is printed and nothing is sent. |
-| `--sponsor-port <port>` | `8650` | It refuses while a lattice-sponsor answers here. |
-| `--fee <n>` | the market's `minRelayFee`, else 1 | The transaction's fee. |
+Locks that much Hearth coin for sale, for one price for all of it. **It can't be cancelled.** Running it again with the same amount and price sends nothing, unless you add `--again`.
 
-The key must exist. Every amount is checked before the node is asked anything. Like `hearth sweep`, it refuses while the seller runs (its pid file) or a lattice-sponsor answers on `--sponsor-port`. It waits for the market to sync; each read then has a 15 s deadline and the whole a 120 s one. The deposit's nonce is the key's account nonce. It prints the deposit, the transaction, and what a buyer pays. The buyer's payment lands in the key's address on the parent: there is nothing to claim. A deposit can't be cancelled: Lattice has no cancel or refund, so it stays locked until someone buys it (the seller included, paying its price to itself).
+It won't run while the seller or a sponsor does.
+
+## hearth burn
+
+```
+hearth burn <coin> --chain <path> [--fee <coin>]
+```
+
+Burns coin from your seller's key, on `Nexus` or `Nexus/hearth`. See [Burns](burns.md).
+
+## hearth earn
+
+```
+hearth earn --sponsor <url> [--until <coin>] [--workers 1]
+```
+
+Works for a sponsor that pays out Hearth coin, until your key holds `--until`. By default that is enough for your offer's fees.
+
+## hearth unpin
+
+```
+hearth unpin <cid> [--root <folder>] [--sponsor-port 8650]
+```
+
+Takes a file down from your sponsor and refuses it from then on. The seller must be running.

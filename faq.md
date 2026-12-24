@@ -6,106 +6,80 @@ title: FAQ
 
 # FAQ
 
-This page answers common questions about what Hearth can and can't do.
+## Building an app
 
-## Limits
+### Can my app run SQL or server code?
 
-### Can my chain run SQL or server code?
-
-No. A chain stores key-value records. Its rules are WASM policy modules that accept or refuse each transaction. There is no database server and no code of yours running on the host.
-
-### Can I change my chain's rules later?
-
-No. The rules are part of the chain's spec, which is fixed in its genesis at launch.
+No. A chain stores keys and values, and its rules accept or refuse each write. None of your code runs on the host.
 
 ### Is my data private?
 
-No. Everything on a chain is public. Anyone can read it from any node that hosts it.
+No. Everything on a chain is public. Encrypt anything private before you write it.
 
-### Why would anyone host?
+### Can I change my rules later?
 
-To earn Hearth coin, the market's coin, which pays for hosting and storage from any seller. A host earns it two ways: buyers' orders pay its seller key, and the market blocks it makes pay its sponsor's key (1,000 coin a block). It spends the coin on hosting or storage, or sells it on Lattice's exchange with `hearth sell-coin`. See [Why host](sell.md#why-host).
-
-### Where do I get Hearth coin?
-
-From hosts. They earn it and sell it on Lattice's exchange, and you buy it on the web app's **Buy coin** page with parent-chain coin. Lattice checks both sides, so nobody holds your payment in between. See [Buy market coin](launch.md#1-buy-market-coin).
-
-### Can a host cancel coin it put on sale?
-
-No. Lattice has no cancel or refund for a deposit. It stays on sale until someone buys it; the host can only buy it back like any buyer. See [Sell your coin](sell.md#sell-your-coin-hearth-sell-coin).
-
-### Is this on mainnet?
-
-Yes. Hearth runs on Lattice mainnet.
+No. They are fixed at launch. New rules mean a new chain.
 
 ### Can I get a refund?
 
-No. There are no refunds. Your recourse is renewal: if a host serves badly, don't renew, and order from another host. Check a host's record on the **Hosts** tab before you pay.
+No. If a host serves you badly, don't renew with it.
 
-### What if the host doesn't launch my chain?
+### What happens when my paid time ends?
 
-The page shows it: the order stays *owed* but not *Launched*, and the host's *Serving now* count shows it. If the host was full or the path was taken, the order counts against the host as *paid, not served*. You don't get the coin back.
-
-### Does the host make my chain's blocks?
-
-Yes. Every host makes zero-work blocks, about one per target block time, on each chain it hosts, so your chain lives without miners. Anyone else may mine it too, you included. See [Blocks and mining](mining.md).
-
-### Who gets my chain's mining rewards?
-
-Whoever makes its blocks. A host's blocks pay its sponsor's key, which spends them on your visitors' write fees.
-
-### Do my visitors need coin to write?
-
-No, if your hosts run a public sponsor. The sponsor pays the write fee, and the visitor's device does a few seconds of proof-of-work instead. Without a sponsor, the writer needs coin on your chain.
+The host stops and deletes your chain, about 20 minutes later. Renew before then, and keep your own copy of anything you can't lose.
 
 ### Can a host change its price after I pay?
 
-No. Each payment is priced by the offer version in force at its own height, and a new version takes effect only 10 market blocks after it is written.
+Not for time you have paid for. A new price applies to later payments. If the offer changes before your payment lands, the market refuses it and you pay nothing.
 
-### Can someone take my chain's name?
+### Can someone take my app's name?
 
-Before you pay, the web app refuses a path that is already a chain, or that someone else has ordered at the host. If two orders at one host name the same path with different payloads, the earlier one wins and the later one is *taken*. Nothing protects a chain from a heavier rival chain at the same path.
+Not at a host where you hold the lease. A lease buys hosting, though, not the name everywhere: if someone runs a heavier chain at the same path, Lattice follows that one.
 
-### How long until my chain is up?
+### Do my visitors need coin?
 
-An order settles 16 market blocks after it is written. The host then creates the chain on its next pass. Paid time counts from the order's own block.
+Not if you use a sponsor. Their device does a few seconds of work instead.
 
-## Burns
+### How long until my app is up?
 
-### Why would a host burn coin?
+Usually a minute or two after your payment is in a block. Its hash rate takes longer to settle.
 
-A new host has no record. Burning coin shows it has something at stake. See [Burns](burns.md).
+### Where do I get coin?
 
-### Does a burn mean a host serves well?
+Hosts earn Hearth coin and sell it for Nexus coin in the app, under **Buy coin**. You need Nexus coin first, from anyone who has some.
 
-No. A burn costs whoever made it. It says nothing about how a host serves.
+## Hosting
 
-### Can I burn for a host?
+### What do I earn?
 
-Yes. Anyone can. Send a plain transfer to the host's burn address on any chain from Nexus down to the market.
+Hearth coin: your price from each buyer, and 1,000 for each block you make on the market. See [What you earn](sell.md#what-you-earn).
 
-### Why aren't burns added up?
+### Can I turn it into money?
 
-Each chain's coin is its own. Nexus coin and market coin aren't worth the same, so the web app shows each chain's burn separately.
+You can offer it for Nexus coin with `hearth sell-coin`. Nobody is obliged to buy it, and a sale can't be cancelled.
 
-### Does `hearth sell --burn` burn every time it runs?
+### Will it slow my machine down?
 
-No. It burns only what the burned total is missing, up to the amount. Once the total is reached, by anyone, it burns nothing.
+It keeps one processor core busy all the time, and the node uses memory and disk as chains grow. Run it on a machine you can spare that for.
 
-## Blocks
+### Do I have to open a port?
 
-### How do I check that a host makes my chain's blocks?
+No. By default Hearth opens a free Cloudflare tunnel.
 
-On the **Hosts** tab and on your chain's page, the web app looks for a block paying the host's `blocks` address within max(24 hours, 10 target block times). Open it with `?node=<your node's read URL>` to read the blocks from your own node. See [Blocks and mining](mining.md#how-a-buyer-checks-the-blocks).
+### Am I responsible for what I host?
 
-### Why does a check say "unknown"?
+It is served from your connection, so treat it that way. See [What you serve](sell.md#what-you-serve).
 
-The page reads back at most 1000 blocks. On a chain fast enough to have more in the window, a check that finds no block from the host before that cap says *unknown*, not that the host is not serving.
+### What if I need to stop?
 
-### Can a host fake its blocks?
+`hearth stop` closes your offer and finishes what is paid. `hearth stop --now` stops at once, and your buyers lose the rest of their time.
 
-Not on your own node. Each block proves its work and names who it credits; your node checks both. Elsewhere: if your app pins its first block or a checkpoint, every value is checked against a block whose headers link back to it. One node alone can still serve old or made-up data; with two or more nodes run by different operators, a value is shown only from a block at least two of them report holding (in lattice-sdk, pass `connect` your app's `genesis` or a `checkpoint`, and a list of nodes). Your own node is the simplest check.
+### Why would I burn coin?
 
-### What if a host stops making blocks?
+A new host has no record. A burn shows buyers you have something at stake. See [Burns](burns.md).
 
-Don't renew. That is the only recourse.
+## The network
+
+### Is this on mainnet?
+
+Yes. The market, `Nexus/hearth`, runs on Lattice mainnet. It opened on 24 December 2026, replacing an earlier one whose coin and orders did not carry over.
