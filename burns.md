@@ -12,7 +12,7 @@ This page explains how a host burns coin to show it has something at stake, and 
 
 A new host has no record. Buyers can't judge it by chains it has served. It can show it has something at stake by burning coin: sending it to an address nobody can spend from, named for the host.
 
-A burn costs whoever made it. It says nothing about how a host serves. It is one more thing a buyer can weigh, beside the host's record and its domain.
+A burn costs whoever made it. It says nothing about how a host serves. It is one more thing a buyer can weigh, beside the host's record.
 
 ## The burn address
 
@@ -42,7 +42,7 @@ Each chain's coin is its own. The web app shows burns per chain and never adds t
 From the seller's key, burn now with `hearth burn`:
 
 ```
-hearth burn 300 --chain Nexus
+npx @hearthnet/hearth burn 300 --chain Nexus
 ```
 
 It sends a transfer of 300 from the seller's key to its burn address on that chain. It prints the transaction and the burned total. It refuses a chain off the path from Nexus to the market. It reads the key from `<root>/hearth/seller.json`, or `--key`, and does not make one.
@@ -50,7 +50,7 @@ It sends a transfer of 300 from the seller's key to its burn address on that cha
 Or let the seller top up while it sells:
 
 ```
-hearth sell --burn 5000
+npx @hearthnet/hearth sell --burn 5000
 ```
 
 `--burn <coin>` burns until the burned total for your key reaches `<coin>`. It sends only what the total is missing, and nothing once the total is reached, whoever burned it. Running it again never burns again. `--burn-chain <path>` picks the chain; the default is the market.
@@ -61,7 +61,7 @@ See the [CLI reference](cli.md#hearth-burn) for every flag.
 
 ## Anyone can burn for a host
 
-A burn is a plain transfer to the host's burn address. Anyone can send one from any account, with any wallet that can send a transfer, on any of the chains above. The host's burned total counts it the same way.
+A burn is a plain transfer to the host's burn address. Anyone can send one from any account, with anything that can send a transfer, on any of the chains above. The host's burned total counts it the same way.
 
 ## How buyers read burns
 
@@ -71,6 +71,6 @@ The **Hosts** tab reads each host's burn address balance on each chain from the 
 GET /api/state/account/<burn address>?chainPath=<path>
 ```
 
-A host with no record shows its burns in place of a record. A host with a record shows them under its name. Each line names the node it was read from.
+Each host's burns are shown beside its record.
 
 The balance comes from the node's API, not from a record checked by CID. To be sure of it, open the web app with `?node=<your node's read URL>` and read it from your own node.

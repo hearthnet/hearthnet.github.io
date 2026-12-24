@@ -1,16 +1,16 @@
-<title>Hearth: app data served by hosts you pay</title>
+<title>Hearth: get paid to host apps on your own machine</title>
 <script>(function(h){h.lang="en";h.dataset.type="software";h.dataset.radius="sharp";h.dataset.ground="sage";h.dataset.buttons="solid";h.setAttribute("data-motion","");})(document.documentElement)</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Keys, values and files for a static web page, served by hosts you pay by the day. Browsers check every read.">
+<meta name="description" content="Run one command to host apps on your own machine and get paid up front in Hearth coin. Or give your static site a backend, run by hosts you pay.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hearth: app data served by hosts you pay">
-<meta property="og:description" content="Pay hosts by the day to serve your app's data and files, or sell hosting with hearth sell.">
-<meta property="og:image" content="share.jpg">
+<meta property="og:title" content="Hearth: get paid to host apps on your own machine">
+<meta property="og:description" content="Run one command to host apps and get paid up front in Hearth coin. Or give your static site a backend, run by hosts you pay.">
+<meta property="og:image" content="https://hearthnet.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
-<!-- <link rel="canonical" href="https://[domain to choose]/"> -->
+<link rel="canonical" href="https://hearthnet.io/">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,28 +50,18 @@
 <link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
 <!-- page CSS: inside visuals only -->
 <style>
-  /* the hero's window: the Hearth app, its hosts beside the open order (app-frame recipe) */
-  .app.ui { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
-  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
-  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
-  .hero--centred .hero__window > .ly-piece { width: min(1040px, calc(100% - 2 * var(--s-6))); }
-  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-  @media (max-width: 1279px) {
-    .app.ui { grid-template-columns: minmax(0, 1fr); }
-    .app > .app__pane--list { display: none; }
-    .app > .app__pane + .app__pane { border-left: 0; }
-  }
-  .hero__window .ui-check__label::after { display: none; }
-  .hero__window .ui-check.is-done .ui-check__label { color: var(--u-ink); }
+  /* the hero's window: the one command a host runs */
+  .hero--centred .hero__window > .ly-piece { width: min(680px, calc(100% - 2 * var(--s-5))); }
+  .hero__window .ui-term { width: 100%; max-width: none; }
+  .hero__window .ui-term__log .ui-term__t { flex: none; width: 6ch; overflow: visible; text-align: right; }
+  /* sections as tall as their words */
+  main > #homelabs, main > #statement { height: auto; min-height: 0; padding-block: clamp(64px, 9vw, 120px); }
+  main > :is(#homelabs, #statement) > .wrap { height: auto; }
   .hero--centred .hero__lead { color: var(--ink, var(--p-ink)); }
   /* the steps' panels */
   #launch .panel { --p-h: 336px; }
-  @media (min-width: 640px) { #homelabs .frame .ui-term { width: 560px; } }
-  /* the hero window: the hosts list takes the sidebar's room, so each host's checked burn, blocks or domain reads whole */
-  .hero__window .ui-win__body { grid-template-columns: minmax(0, 1fr); }
-  .hero__window .ui-win__side { display: none; }
-  .hero__window :is(.ui-win__cols, .ui-win__row) { grid-template-columns: 24px 104px minmax(0, 1fr) 116px 28px; }
+  .host-facts { margin: var(--s-8) 0 var(--s-6); }
+  .build-cta { margin-top: var(--s-7, 40px); align-items: center; }
   .statement-facts { margin-top: var(--s-8); }
   #questions .q-frame { --ratio: 84%; margin-top: var(--s-5); }
   @media (min-width: 640px) and (max-width: 1023px) { #launch { --h: 2 } }
@@ -80,18 +70,13 @@
   @media (min-width: 640px) and (max-width: 799px) { #questions .q-frame { --ratio: 9%; } }
   @media (max-width: 639px) {
     #launch { --hm: 2; }
-    #homelabs .frame--fill { flex: none; height: 200px; }
-    .statement-facts, .hero--centred .pill { display: none; }
+    .hero--centred .pill { display: none; }
     #questions { --hm: 2; }
     #questions .q-frame { --ratio: 90%; }
   }
-  @media (max-width: 359px) {
-    #homelabs { --hm: 2; }
-    #homelabs .frame--fill { height: 240px; }
-  }
   @media (max-width: 639px) { #launch .panel { --p-h: 220px; } }
   /* phone: the sell command wraps onto a second row rather than lose its flags */
-  @media (max-width: 639px) { #homelabs .ui-term__cmd { height: auto; flex-wrap: wrap; } #homelabs .ui-term__typed { white-space: normal; overflow: visible; flex: 1 1 0; } }
+  @media (max-width: 639px) { #top .ui-term__cmd { height: auto; flex-wrap: wrap; } #top .ui-term__typed { white-space: normal; overflow: visible; flex: 1 1 0; } }
   /* the page's ground: one quiet swarm of hosts behind the whole page (an SVG in a layer as tall as the
      page, so it scrolls with the content; aria-hidden, no text). It sits under every section (z -1, above only the page's own background); the one section that
      paints a ground lets it through at 85%, which over white reads as the same cream. It keeps clear of
@@ -127,12 +112,13 @@
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top" aria-label="Hearth"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 988 256" aria-hidden="true"><path fill="#2B2420" d="M36 28 H80 V228 H36 Z M176 28 H220 V228 H176 Z M80 84 H176 V112 H80 Z"/><path fill="#E8590C" d="M104 180 C104 164 108 152 112 140 C116 148 118 154 120 158 C120 138 124 122 128 104 C132 122 136 138 136 158 C138 154 140 148 144 140 C148 152 152 164 152 180 A24 24 0 0 1 104 180 Z" transform="translate(128,228) scale(1.0) translate(-128,-204)"/><g transform="translate(312,28)"><path fill="#2B2420" fill-rule="evenodd" d="M0 24 H28 V200 H0 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M0 130 A50 50 0 0 1 100 130 V200 H72 V130 A22 22 0 0 0 28 130 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M240.79 152 A60 60 0 1 0 227.96 178.57 L206.51 160.57 A32 32 0 0 1 152.34 152 Z M152.34 128 A32 32 0 0 1 211.66 128 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M264 140 A60 60 0 1 0 384 140 A60 60 0 1 0 264 140 Z M292 140 A32 32 0 1 0 356 140 A32 32 0 1 0 292 140 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M356 80 H384 V200 H356 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M406 80 H434 V200 H406 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M406 130 A50 50 0 0 1 456 80 H478 V108 H456 A22 22 0 0 0 434 130 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M510 40 H538 V200 H510 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M490 80 H562 V108 H490 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M576 24 H604 V200 H576 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M576 130 A50 50 0 0 1 676 130 V200 H648 V130 A22 22 0 0 0 604 130 Z"/></g></svg></a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#launch">How it works</a></div>
-      <div class="nav__item"><a class="nav__link" href="https://hearthnet.github.io/docs.html">Docs</a></div>
+      <div class="nav__item"><a class="nav__link" href="#homelabs">Hosting</a></div>
+      <div class="nav__item"><a class="nav__link" href="#launch">Building an app</a></div>
+      <div class="nav__item"><a class="nav__link" href="https://hearthnet.io/docs.html">Docs</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="nav__link" href="#homelabs">Sell hosting</a>
-      <a class="btn btn--primary" href="https://hearthnet.github.io/launch.html">Launch an app</a>
+      <a class="nav__link" href="https://hearthnet.io/hearth/">Open the app</a>
+      <a class="btn btn--primary" href="https://hearthnet.io/sell.html">Start hosting</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -145,64 +131,59 @@
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <h1 id="hero-h">App data served by hosts you pay</h1>
-        <div class="btn-row"><a class="btn btn--primary" href="https://hearthnet.github.io/launch.html">Launch an app</a><a class="btn btn--secondary" href="#homelabs">Sell hosting</a></div>
+        <h1 id="hero-h">Get paid to host apps on your own machine</h1>
+        <p class="hero__lead">Run one command. Apps pay you up front, in Hearth coin, for every day you host them.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://hearthnet.io/sell.html">Start hosting</a><a class="btn btn--secondary" href="#launch">Build an app</a></div>
       </div>
-      <div class="hero__window" role="img" aria-label="Hearth showing the hosts serving an app, with each host's price, domain or stake, and the steps of hiring one more">
-        <div class="ly-piece" aria-hidden="true">
-          <div class="ui app">
-            <div class="app__pane app__pane--list">
-              <div class="ui ui-panel ui-win" data-ui="window" data-open="Serving" data-work="Syncing" data-done="Serving">
-                <div class="ui-win__bar">
-                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="ui-win__crumb">recipes <i>/</i> <b>Hosts</b></span>
-                  <span class="ui-spacer"></span>
-                </div>
-                <div class="ui-win__body">
-                  <nav class="ui-win__side" aria-hidden="true">
-                    <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4h11v3h-11zM2.5 9h11v3h-11z"/></svg>Hosts<em>3</em></span>
-                    <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h8v11H4zM6 6h4M6 9h4"/></svg>Orders<em>5</em></span>
-                    <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 4.5h10v8H3zM3 7h10"/></svg>Storage</span>
-                    <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>Offers</span>
-                  </nav>
-                  <div class="ui-win__main">
-                    <div class="ui-win__cols" aria-hidden="true"><span>Host</span><span>Terms</span><span>Status</span><span>Left</span></div>
-                    <ul class="ui-win__rows">
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">IA</span><span class="ui-win__who">apps-iad</span><span class="ui-win__sub">Domain verified · 12,000 a day</span><span class="ui-win__st is-done" data-st>Serving</span><span class="ui-win__age">29d</span></li>
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">BR</span><span class="ui-win__who">basement-rack</span><span class="ui-win__sub">Domain verified · 8,000 a day</span><span class="ui-win__st is-done" data-st>Serving</span><span class="ui-win__age">12d</span></li>
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">7F</span><span class="ui-win__who">7f3a…c21e</span><span class="ui-win__sub">No domain · 5,000 at stake</span><span class="ui-win__st" data-st>Syncing</span><span class="ui-win__age">30d</span></li>
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">GS</span><span class="ui-win__who">gpu-shed</span><span class="ui-win__sub">Stopped serving a day ago</span><span class="ui-win__st is-you" data-st>Not renewed</span><span class="ui-win__age">-</span></li>
-                    </ul>
-                  </div>
+      <div class="hero__window" role="img" aria-label="Example: the hearth sell command writes an offer, then hosts an app that has paid for 7 days">
+        <div class="ly-piece" aria-hidden="true" data-ui-loop>
+            <div class="ui ui-panel ui-term" data-ui="terminal-run">
+              <div class="ui-term__head">
+                <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="ui-term__title">homelab</span>
+                <span class="ui-meta">example</span>
+                <span class="ui-spacer"></span>
+              </div>
+              <div class="ui-term__screen" data-term-screen>
+                <div class="ui-term__track" data-term-track>
+                  <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>npx @hearthnet/hearth sell</span></div>
+                  <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>4 of 4 steps</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">market synced</span><span class="ui-term__n">Nexus/hearth</span><span class="ui-term__t">ok</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">offer written</span><span class="ui-term__n">1,000 coin a day</span><span class="ui-term__t">ok</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">lease paid</span><span class="ui-term__n">7,000 coin</span><span class="ui-term__t">7 days</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">app launched</span><span class="ui-term__n">Nexus/recipes</span><span class="ui-term__t">hosted</span></div>
+                  <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                  <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Promised</span><span class="ui-term__val">1.7 MH/s</span><span class="ui-term__dim">(80% of measured)</span></div>
+                  <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Hosting</b><span class="ui-term__dim">next check in 30 s</span></div>
+                  <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
                 </div>
               </div>
             </div>
-            <div class="app__pane app__pane--open" data-ui-loop>
-              <div class="ui ui-panel ui-checks" data-ui="checklist">
-                <div class="ui-checks__head">
-                  <div class="ui-title">Hiring 7f3a…c21e</div>
-                  <span class="ui-spacer"></span>
-                  <div class="ui-meta" data-checks-count>3 of 4</div>
-                </div>
-                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.75"></i></div>
-                <ul class="ui-checks__list">
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Paid up front for 30 days</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Checked its 5,000 coin at stake</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Copied your data from two hosts</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Serving your app</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div></div>
   </section>
 
+  <section class="section ground-surface" id="homelabs" aria-labelledby="homelabs-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="homelabs-h">What hosting takes</h2>
+        <p class="t-lead">A Mac with Apple silicon or a 64-bit Intel or AMD Linux machine that stays online, and Node.js 22. Hearth downloads and runs the rest.</p>
+      </div>
+      <div class="grid host-facts">
+        <div class="span-4 stack-2"><h3>You set the price</h3><p>1,000 coin a day for each app unless you choose another. You also choose the largest app you take and when to stop. Apps you were paid for stay up until their time ends.</p></div>
+        <div class="span-4 stack-2"><h3>Your machine works for it</h3><p>One processor core stays busy, making the blocks that keep each app's data hard to rewrite. Hearth measures its hash rate and promises buyers 80% of that.</p></div>
+        <div class="span-4 stack-2"><h3>You earn Hearth coin</h3><p>Apps pay you, and each block you make on the market pays 1,000 more. Spend it on hosting, or offer it for sale with <code>hearth sell-coin</code>. Both the market and its coin opened in December 2026, so expect few apps at first, and no guaranteed buyer for the coin.</p></div>
+      </div>
+      <p><a class="link" href="https://hearthnet.io/sell.html">Read the hosting guide</a></p>
+    </div>
+  </section>
+
   <section class="section" id="launch" aria-labelledby="launch-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="launch-h">Launch an app</h2>
+        <h2 id="launch-h">A backend for your static site, run by hosts you pay</h2>
+        <p class="t-lead">Set the rules once and every host enforces them. Visitors' browsers check what they read.</p>
       </div>
       <div class="grid">
         <article class="card card--row card--open span-4">
@@ -223,15 +204,15 @@
         </article>
         <article class="card card--row card--open span-4">
           <span class="step-num">2</span>
-          <h3>Hire hosts</h3>
-          <p>Pay one or more hosts up front for the days you want. If one stops, the others keep serving; renew only the ones that stayed up.</p>
+          <h3>Pay hosts</h3>
+          <p>Each host names a price and promises your app a hash rate. Pay two, and if one stops the other keeps serving. Renew the ones that kept their promise.</p>
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 340px; --ax: max(24px, 50% - 170px); --ay: 40px">
               <div class="ui ui-notify" data-ui="notify">
                 <ul class="ui-notify__list" data-notify-list>
-                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">basement-rack is serving<time>now</time></span><span class="ui-note__body">Paid through 14 December</span></span></li>
-                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">apps-iad renewed<time>2h</time></span><span class="ui-note__body">Paid for 30 more days</span></span></li>
-                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">GS</span><span class="ui-note__text"><span class="ui-note__title">gpu-shed not renewed<time>1d</time></span><span class="ui-note__body">Stopped serving a day ago</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">basement-rack kept its promise<time>now</time></span><span class="ui-note__body">1.7 MH/s promised, 1.9 MH/s got</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">apps-iad renewed<time>2h</time></span><span class="ui-note__body">Paid for 7 more days</span></span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">GS</span><span class="ui-note__text"><span class="ui-note__title">gpu-shed not renewed<time>1d</time></span><span class="ui-note__body">Its app got less than it promised</span></span></li>
                 </ul>
               </div>
             </div></div>
@@ -256,6 +237,7 @@
           </div>
         </article>
       </div>
+      <div class="btn-row build-cta"><a class="btn btn--secondary" href="https://hearthnet.io/hearth/">Open the app</a><a class="link" href="https://hearthnet.io/hearth/#/hosts">See who is selling now</a></div>
     </div>
   </section>
 
@@ -267,53 +249,7 @@
       <div class="grid statement-facts">
         <div class="span-4 stack-2"><h3>Reads are checked</h3><p>Every value is checked against your app's chain. Read from two or more hosts and a value shows only when two agree; one host alone could still serve old data.</p></div>
         <div class="span-4 stack-2"><h3>Rules hold everywhere</h3><p>A write your rules refuse is refused by every host, so no single host can let it through.</p></div>
-        <div class="span-4 stack-2"><h3>Host records are on the chain</h3><p>Each host's serving record, stake and domain, read from the chain before you pay.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section ground-surface" id="homelabs" aria-labelledby="homelabs-h">
-    <div class="wrap">
-      <div class="grid grid--top fill">
-        <div class="span-5 stack-5">
-          <h2 id="homelabs-h">Sell hosting</h2>
-          <p class="t-lead">Run <code>hearth sell</code> on a machine that stays online. You set a daily price; it serves each app that pays.</p>
-          <ul class="facts-list stack-3">
-            <li>Apps pay up front, before you serve anything</li>
-            <li>Spend what you earn on hosting and storage, or sell it with <code>hearth sell-coin</code></li>
-            <li>Your machine makes each app's blocks, so no miners are needed</li>
-            <li>Without a domain, you're listed under your key</li>
-            <li>Optionally burn coin with <code>hearth burn</code>; buyers see how much</li>
-          </ul>
-          <a class="link" href="https://hearthnet.github.io/sell.html">Read the seller guide</a>
-        </div>
-        <div class="frame frame--split frame--fill frame--lit span-6 start-7">
-          <div class="stage stage--fade-br"><div class="at-rise to-edge" style="--w: 560px; --ay: 56px" data-ui-loop>
-            <div class="ui ui-panel ui-term" data-ui="terminal-run">
-              <div class="ui-term__head">
-                <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="ui-term__title">homelab/node</span>
-                <span class="ui-meta">sh</span>
-                <span class="ui-spacer"></span>
-              </div>
-              <div class="ui-term__screen" data-term-screen>
-                <div class="ui-term__track" data-term-track>
-                  <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/lab</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>hearth sell</span></div>
-                  <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>4 of 4 steps</span></div>
-                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">waiting for coin</span><span class="ui-term__n">market</span><span class="ui-term__t">in</span></div>
-                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">offer written</span><span class="ui-term__n">your price</span><span class="ui-term__t">ok</span></div>
-                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">order paid</span><span class="ui-term__n">30 days</span><span class="ui-term__t">ok</span></div>
-                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">chain created</span><span class="ui-term__n">recipes</span><span class="ui-term__t">hosted</span></div>
-                  <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
-                  <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Seller</span><span class="ui-term__val">0x7f3a…c21e</span><span class="ui-term__dim">(key only)</span></div>
-                  <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Earned</span><span class="ui-term__val">paid up front</span><span class="ui-term__dim">(30 days)</span></div>
-                  <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Serving</b><span class="ui-term__dim">next pass in 30s</span></div>
-                  <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/lab</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
-                </div>
-              </div>
-            </div>
-          </div></div>
-        </div>
+        <div class="span-4 stack-2"><h3>Promises are public</h3><p>Anyone can see what each host promised and compare it with what its apps got. There are no refunds, so check before you pay and renew only with hosts that delivered.</p></div>
       </div>
     </div>
   </section>
@@ -327,8 +263,8 @@
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top" aria-label="Hearth"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 988 256" aria-hidden="true"><path fill="#2B2420" d="M36 28 H80 V228 H36 Z M176 28 H220 V228 H176 Z M80 84 H176 V112 H80 Z"/><path fill="#E8590C" d="M104 180 C104 164 108 152 112 140 C116 148 118 154 120 158 C120 138 124 122 128 104 C132 122 136 138 136 158 C138 154 140 148 144 140 C148 152 152 164 152 180 A24 24 0 0 1 104 180 Z" transform="translate(128,228) scale(1.0) translate(-128,-204)"/><g transform="translate(312,28)"><path fill="#2B2420" fill-rule="evenodd" d="M0 24 H28 V200 H0 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M0 130 A50 50 0 0 1 100 130 V200 H72 V130 A22 22 0 0 0 28 130 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M240.79 152 A60 60 0 1 0 227.96 178.57 L206.51 160.57 A32 32 0 0 1 152.34 152 Z M152.34 128 A32 32 0 0 1 211.66 128 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M264 140 A60 60 0 1 0 384 140 A60 60 0 1 0 264 140 Z M292 140 A32 32 0 1 0 356 140 A32 32 0 1 0 292 140 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M356 80 H384 V200 H356 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M406 80 H434 V200 H406 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M406 130 A50 50 0 0 1 456 80 H478 V108 H456 A22 22 0 0 0 434 130 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M510 40 H538 V200 H510 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M490 80 H562 V108 H490 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M576 24 H604 V200 H576 Z"/><path fill="#2B2420" fill-rule="evenodd" d="M576 130 A50 50 0 0 1 676 130 V200 H648 V130 A22 22 0 0 0 604 130 Z"/></g></svg></a>
         </div>
-        <div class="span-2 footer__col"><h3>Build</h3><ul><li><a href="#launch">How it works</a></li><li><a href="https://hearthnet.github.io/launch.html">Launch guide</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Host</h3><ul><li><a href="#homelabs">Sell hosting</a></li><li><a href="https://hearthnet.github.io/sell.html">Seller guide</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Build</h3><ul><li><a href="https://hearthnet.io/hearth/">Open the app</a></li><li><a href="https://hearthnet.io/launch.html">Launch guide</a></li><li><a href="https://hearthnet.io/how-it-works.html">How it works</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Host</h3><ul><li><a href="https://hearthnet.io/sell.html">Hosting guide</a></li><li><a href="https://hearthnet.io/cli.html">Commands</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Source</h3><ul><li><a href="https://github.com/hearthnet/hearth">GitHub</a></li></ul></div>
       </div>
       <div class="footer__legal">
