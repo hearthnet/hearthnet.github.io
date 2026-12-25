@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comments: Hearth</title>
+<meta name="description" content="Ask about hosting, launching an app, or anything Hearth. No account and no coins needed.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://hearthnet.io/comments.html">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #2b2420; --muted: #6e6965; --line: #e4ddd3; --cream: #f6efe6; --ember: #e8590c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.5 "Host Grotesk", system-ui, sans-serif; color: var(--ink); background: #fff; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 20px 72px; }
+  a { color: inherit; } h1 { font-size: 34px; line-height: 1.15; font-weight: 500; letter-spacing: -0.03em; margin: 40px 0 8px; } h2 { font-size: 20px; font-weight: 600; margin: 40px 0 8px; }
+  p { margin: 0 0 12px; } .muted { color: var(--muted); }
+  .choice { position: relative; display: flex; width: 100%; justify-content: space-between; gap: 16px; margin: 8px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; background: #fff; font: inherit; color: inherit; text-align: left; cursor: pointer; overflow: hidden; }
+  .choice:hover:enabled, .choice:focus-visible { border-color: var(--ember); } .choice:disabled { cursor: default; }
+  .choice[aria-pressed=true] { border-color: var(--ember); box-shadow: inset 0 0 0 1px var(--ember); }
+  .choice > i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--cream); transition: width .4s; } .choice > span { position: relative; }
+  #say { min-height: 52px; margin-top: 12px; } .bad { color: #a3330b; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; } dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  code, pre { font: 14px/1.55 "JetBrains Mono", ui-monospace, monospace; } pre { background: var(--cream); padding: 16px; border-radius: 6px; overflow-x: auto; }
+  #riposte { margin-top: 24px; --riposte-accent: #c2410c; --riposte-on-accent: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="/">← Hearth</a></p>
+  <h1>Questions and comments</h1>
+  <p>Ask about hosting, launching an app, or anything else about Hearth. You don't need an email, an account, or any coins.</p>
+  <p class="muted">Comments are public and permanent. You can delete yours from this page, but copies stay in the chain's history. Never post a key or a password.</p>
+  <div id="riposte" data-page="hearthnet.io/comments"></div>
+  <noscript><p>Comments need JavaScript.</p></noscript>
+  <p class="muted">Check the <a href="/faq.html">FAQ</a> first: your answer may already be there.</p>
+</main>
+<script type="module" src="https://riposte.page/riposte.js"></script>
+</body>
+</html>
