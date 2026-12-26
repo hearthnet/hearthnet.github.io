@@ -83,3 +83,7 @@ A new host has no record. A burn shows buyers you have something at stake. See [
 ### Is this on mainnet?
 
 Yes. The market, `Nexus/hearth`, runs on Lattice mainnet. It opened on 24 December 2026, replacing an earlier one whose coin and orders did not carry over.
+
+## Still have a question?
+
+Ask on the [comments page](comments.md). You don't need an account or any coins.

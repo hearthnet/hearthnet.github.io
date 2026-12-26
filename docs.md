@@ -24,6 +24,7 @@ There is no Hearth server. The market is itself a chain, `Nexus/hearth`, on [Lat
 - [Launch an app](launch.md): describe it, pay hosts, use it, renew.
 - [How it works](how-it-works.md): the market's records, buying coin, and what you do and don't have to trust.
 - [FAQ](faq.md): limits, privacy, refunds.
+- [Comments](comments.md): ask a question, with no account and no coins.
 
 ## Source
 
